@@ -16,5 +16,15 @@ resource "azurerm_site_recovery_protection_container_mapping" "site_recovery_pro
       automation_account_id = automatic_update.value.automation_account_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

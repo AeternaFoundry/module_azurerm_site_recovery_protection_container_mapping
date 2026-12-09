@@ -13,6 +13,11 @@ Optional:
     - automatic_update (block):
         - authentication_type (optional)
         - automation_account_id (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +31,12 @@ EOT
     automatic_update = optional(object({
       authentication_type   = optional(string)
       automation_account_id = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
