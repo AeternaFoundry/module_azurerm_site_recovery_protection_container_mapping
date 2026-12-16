@@ -90,6 +90,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.site_recovery_protection_container_mappings : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.recovery_replication_policy_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.site_recovery_protection_container_mappings : (
         length(v.recovery_source_protection_container_name) > 0
       )
     ])
@@ -98,11 +106,27 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.site_recovery_protection_container_mappings : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.recovery_target_protection_container_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.site_recovery_protection_container_mappings : (
+        v.automatic_update == null || (can(regex("^(/[^/]+/[^/]+)+$", v.automatic_update.automation_account_id)))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.site_recovery_protection_container_mappings : (
         v.automatic_update == null || (v.automatic_update.authentication_type == null || (contains(["RunAsAccount", "SystemAssignedIdentity"], v.automatic_update.authentication_type)))
       )
     ])
-    error_message = "must be one of: RunAsAccount, SystemAssignedIdentity"
+    error_message = "must be one of: \"RunAsAccount\", \"SystemAssignedIdentity\""
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
